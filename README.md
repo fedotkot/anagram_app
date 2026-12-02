@@ -8,13 +8,13 @@ One Flutter codebase for macOS, Windows, Linux, Android and the browser (Chrome/
 
 ## Download
 
-Current version: **0.2.0**. Pick the file for your computer; it's a zip, no installer.
+Current version: **0.2.1**. Pick the file for your computer; it's a zip, no installer.
 
 | Your computer | File |
 |---|---|
-| **Windows 10/11** (64-bit) | [anagram-app-windows-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-windows-0.2.0.zip) |
-| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-macos-0.2.0.zip) |
-| **macOS · Intel** (experimental, not tested on Intel hardware yet) | [anagram-app-macos-intel-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-macos-intel-0.2.0.zip) |
+| **Windows 10/11** (64-bit) | [anagram-app-windows-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-windows-0.2.1.zip) |
+| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-0.2.1.zip) |
+| **macOS · Intel** (experimental, not tested on Intel hardware yet) | [anagram-app-macos-intel-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-intel-0.2.1.zip) |
 
 **Which Mac do I have?** Apple menu () › **About This Mac**: "Chip Apple M…" = Apple Silicon; "Processor Intel…" =
 Intel. The Apple Silicon build doesn't open on an Intel Mac (macOS says it "is not supported on this Mac").
@@ -27,6 +27,7 @@ Intel. The Apple Silicon build doesn't open on an Intel Mac (macOS says it "is n
 <p align="center">
   <a href="https://github.com/jordaobass/anagram_app/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/jordaobass/anagram_app?label=version&color=F0B429"></a>
   <a href="https://github.com/jordaobass/anagram_app/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jordaobass/anagram_app/total?label=downloads&color=41D68A"></a>
+  <a href="https://github.com/jordaobass/anagram_app/releases/latest"><img alt="Downloads of the latest version" src="https://img.shields.io/github/downloads/jordaobass/anagram_app/latest/total?label=latest%20version%20downloads&color=41D68A"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/jordaobass/anagram_app?color=8E949B"></a>
   <a href="https://github.com/jordaobass/anagram_app/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jordaobass/anagram_app?style=flat&color=E8E1CD"></a>
 </p>
@@ -73,6 +74,14 @@ blocks are laid out like the pedal's own screen, with tap tempo; a TONE3000 bloc
 tone already on the pedal; menus have icons and are compact with a mouse; and live editing over USB is
 faster. Output levels, Global EQ and input gain are shown **read-only**: the Anagram accepts those values
 over USB but doesn't apply them to the sound, so adjust them on the pedal itself.
+
+### New in 0.2.1
+
+- **Anagram firmware 1.20**: the **Wauwa** gets **Intensity** (the wah's Q) and **Bypass Position**
+  (the pedal position where the wah turns itself off); the **Pitch Bender** gets **Dry Level**, to keep
+  the note you play while the other one bends. Every new control explained in the app and in the AI guide.
+- The new **Capture** block (TONE3000 capturing) gets its own icon. It isn't offered in the block library:
+  capturing starts on the pedal (**Create Capture**) and goes on in the Darkglass Suite.
 
 ### New in 0.2.0
 

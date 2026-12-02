@@ -8,13 +8,13 @@ lista de presets por banco, cadeia de blocos com a arte da pedaleira, knobs gran
 
 ## Baixar
 
-Versão atual: **0.2.0**. Escolha o arquivo do seu computador; é um zip, sem instalador.
+Versão atual: **0.2.1**. Escolha o arquivo do seu computador; é um zip, sem instalador.
 
 | Seu computador | Arquivo |
 |---|---|
-| **Windows 10/11** (64 bits) | [anagram-app-windows-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-windows-0.2.0.zip) |
-| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-macos-0.2.0.zip) |
-| **macOS · Intel** (experimental, ainda não testado em Mac Intel) | [anagram-app-macos-intel-0.2.0.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.0/anagram-app-macos-intel-0.2.0.zip) |
+| **Windows 10/11** (64 bits) | [anagram-app-windows-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-windows-0.2.1.zip) |
+| **macOS · Apple Silicon** (M1, M2, M3, M4) | [anagram-app-macos-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-0.2.1.zip) |
+| **macOS · Intel** (experimental, ainda não testado em Mac Intel) | [anagram-app-macos-intel-0.2.1.zip](https://github.com/jordaobass/anagram_app/releases/download/v0.2.1/anagram-app-macos-intel-0.2.1.zip) |
 
 **Qual Mac eu tenho?** Menu Apple () › **Sobre Este Mac**: "Chip Apple M…" = Apple Silicon; "Processador Intel…" =
 Intel. A versão Apple Silicon não abre em Mac Intel (o macOS diz que "não é suportada neste Mac").
@@ -27,6 +27,7 @@ Intel. A versão Apple Silicon não abre em Mac Intel (o macOS diz que "não é 
 <p align="center">
   <a href="https://github.com/jordaobass/anagram_app/releases/latest"><img alt="Última versão" src="https://img.shields.io/github/v/release/jordaobass/anagram_app?label=vers%C3%A3o&color=F0B429"></a>
   <a href="https://github.com/jordaobass/anagram_app/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jordaobass/anagram_app/total?label=downloads&color=41D68A"></a>
+  <a href="https://github.com/jordaobass/anagram_app/releases/latest"><img alt="Downloads da versão atual" src="https://img.shields.io/github/downloads/jordaobass/anagram_app/latest/total?label=downloads%20da%20vers%C3%A3o%20atual&color=41D68A"></a>
   <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/github/license/jordaobass/anagram_app?color=8E949B"></a>
   <a href="https://github.com/jordaobass/anagram_app/stargazers"><img alt="Estrelas no GitHub" src="https://img.shields.io/github/stars/jordaobass/anagram_app?style=flat&color=E8E1CD"></a>
 </p>
@@ -74,6 +75,14 @@ para outro tom que já está na pedaleira; os menus têm ícones e ficam compact
 vivo pelo USB ficou mais rápida. Volume das saídas, Global EQ e ganho de entrada aparecem **só para
 leitura**: a Anagram aceita esses valores pelo USB, mas não os aplica ao som, então ajuste na própria
 pedaleira.
+
+### Novidades da 0.2.1
+
+- **Firmware 1.20 da Anagram**: o **Wauwa** ganha **Intensity** (o Q do wah) e **Bypass Position** (a
+  posição do pedal em que o wah se desliga sozinho); o **Pitch Bender** ganha **Dry Level**, para manter
+  a nota tocada enquanto a outra dobra. Cada controle novo explicado no app e no guia da IA.
+- O bloco novo **Capture** (captura TONE3000) ganha ícone próprio. Ele não aparece na biblioteca de
+  blocos: a captura começa na pedaleira (**Create Capture**) e segue no Darkglass Suite.
 
 ### Novidades da 0.2.0
 
