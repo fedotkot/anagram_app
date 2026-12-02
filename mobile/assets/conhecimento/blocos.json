@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "firmware": "v1.19.2.24",
+  "firmware": "v1.20.0.36",
   "language": "en",
   "sources": [
-    "Block names, parameters, ranges and defaults: blocks-factory.json, read from the pedal (firmware v1.19.2.24).",
+    "Block names, parameters, ranges and defaults: blocks-factory.json, read from the pedal (firmware v1.20.0.36).",
     "Per-control explanations: assets/explicacoes/parametros.json (the texts the app shows on each knob).",
     "Starting points marked 'factory preset' come from the 36 Darkglass factory presets shipped in the Darkglass Suite; 'catalog defaults' are the block's own defaults.",
     "What a block models: community attributions collected by the anagram-tone-maker project (basster6, MIT) from the TalkBass Anagram Block List; they are hints about voicing, never Darkglass statements.",
@@ -699,11 +699,13 @@
     },
     {
       "uris": ["urn:darkglass:wah"],
-      "role": "Wauwa wah: Position is meant for an expression pedal (0 = lows, 10 = highs); as a static block it is a fixed filter colour. BypassAt0 turns the wah off when the pedal is heel-down.",
+      "role": "Wauwa wah: Position is meant for an expression pedal (0 = lows, 10 = highs); as a static block it is a fixed filter colour. Intensity (firmware 1.20) sets the Q: higher = narrower, more vocal peak. BypassAt0 ('Bypass at Pos') turns the wah off when the pedal reaches BypassThreshold (0 = heel-down, the pre-1.20 behaviour).",
       "key_parameters": {
         "Position": "0-10 pedal position; set it with set_parameter only for a fixed filter tone.",
+        "Intensity": "0-10 wah Q (new in 1.20, default 5): low = smooth sweep, high = sharp quack.",
         "OutLvl": "-12..12 dB.",
-        "BypassAt0": "Toggle: auto-bypass at heel-down."
+        "BypassAt0": "Toggle 'Bypass at Pos': auto-bypass at the BypassThreshold position.",
+        "BypassThreshold": "0-10 pedal position where the auto-bypass happens (new in 1.20, default 0 = heel-down)."
       },
       "pitfalls": ["Without an expression pedal plugged in, a wah block is just a filter; ask the player if they have one before adding it. Binding the pedal is done in the app, not through the tools."]
     },
@@ -946,13 +948,14 @@
     },
     {
       "uris": ["urn:darkglass:PitchBender"],
-      "role": "Whammy-style pitch bend meant for an expression pedal: ShiftAmount sweeps from unison to the MaxShift interval (up to ±2 octaves).",
+      "role": "Whammy-style pitch bend meant for an expression pedal: ShiftAmount sweeps from unison to the MaxShift interval (up to ±2 octaves). Since firmware 1.20 DryLevel mixes in the original note, so the played note sustains while the other one bends.",
       "key_parameters": {
         "ShiftAmount": "0-10 how far toward MaxShift (expression-pedal target).",
         "MaxShift": "Option '-2 oct', '-1 oct', '-5th', '-4th', '-2nd', '+2nd', '+4th', '+5th', '+1 oct', '+2 oct'.",
-        "OutLvl": "0-10 output."
+        "OutLvl": "0-10 'Wet Level': the bent note (named 'Output Level' up to 1.19).",
+        "DryLevel": "0-10 original note alongside the bend (new in 1.20, default 0 = bent note only)."
       },
-      "pitfalls": ["Without an expression pedal it is a fixed pitch shift; ask before adding it."]
+      "pitfalls": ["Without an expression pedal it is a fixed pitch shift; ask before adding it.", "DryLevel defaults to 0: the bass is replaced by the bent note until you raise it."]
     },
     {
       "uris": ["urn:darkglass:axioma_synth"],
@@ -1192,6 +1195,14 @@
       "uris": ["urn:darkglass-anagram:exp-pedal", "urn:darkglass-anagram:midi-cc-helper", "urn:darkglass-anagram:midi-pc-gen", "urn:darkglass-anagram:sine-gen"],
       "role": "Control and test utilities: Expression Pedal range (min/max), MIDI CC helper inputs, MIDI Program Change trigger and a sine test tone. None of them shapes the bass tone; the sine generator is for checking outputs.",
       "key_parameters": {}
+    },
+    {
+      "uris": ["urn:darkglass-anagram:capture"],
+      "role": "Capture (firmware 1.20): the block behind TONE3000 NAM capturing of external gear (amp, cab, pedal, outboard). Capturing starts on the pedal from 'Create Capture' in the settings menu and continues in the Darkglass Suite, which has TONE3000 train the model; the result is then loaded in a Neural Amp/Pedal/Misc Loader or TONE3000 block. It does not shape the bass tone.",
+      "key_parameters": {
+        "gear_type": "Option 'amp-cab', 'amp', 'cab', 'pedal', 'outboard', 'experimental': what is being captured."
+      },
+      "pitfalls": ["Do not add it to build a tone and do not press its buttons through the tools: the capture flow is driven on the pedal and in the Darkglass Suite. To use a finished capture, add a Neural loader or TONE3000 block."]
     },
     {
       "uris": ["http://looperlative.com/plugins/lp3-anagram"],

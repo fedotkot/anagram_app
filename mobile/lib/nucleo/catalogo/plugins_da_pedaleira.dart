@@ -2,7 +2,8 @@
 // `read_all_plugins` lista o que está instalado e `get_plugin_info` descreve
 // um bloco. As regras abaixo são as que geraram blocks-factory.json: aplicadas
 // às 109 respostas da pedaleira do dono (1.19.2), devolvem as 109 definições
-// do catálogo, parâmetro a parâmetro (conferido em 2026-11-24).
+// do catálogo, parâmetro a parâmetro (conferido em 2026-11-24); na 1.20.0
+// são 110, com o Capture novo e Wauwa e Pitch Bender mudados (2026-12-01).
 import '../modelo/json_util.dart';
 import 'definicao_bloco.dart';
 

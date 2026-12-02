@@ -3,7 +3,7 @@
 // ícone pela função de cada um (DECISOES A19), escolhido pela uri.
 import 'variantes_uri.dart';
 
-enum TipoUtilitario { afinador, mixer, medidor, vu, espectro, midiCc, midiPc, senoide, pedalExpressao, looper }
+enum TipoUtilitario { afinador, mixer, medidor, vu, espectro, midiCc, midiPc, senoide, pedalExpressao, looper, captura }
 
 const _porUri = {
   'urn:darkglass:Tuner': TipoUtilitario.afinador,
@@ -16,6 +16,7 @@ const _porUri = {
   'urn:darkglass-anagram:sine-gen': TipoUtilitario.senoide,
   'urn:darkglass-anagram:exp-pedal': TipoUtilitario.pedalExpressao,
   'http://looperlative.com/plugins/lp3-anagram': TipoUtilitario.looper,
+  'urn:darkglass-anagram:capture': TipoUtilitario.captura,
 };
 
 /// O utilitário que a uri é (com ou sem sufixo de canal), ou null.

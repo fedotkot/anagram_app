@@ -89,6 +89,7 @@ void main() {
     // Split e Merge entram como os outros blocos (DECISOES M11); saída e mixer, não
     expect(uris, containsAll(['urn:darkglass-anagram:split', 'urn:darkglass-anagram:merge']));
     expect(uris, isNot(contains('urn:darkglass-anagram:output')));
+    expect(uris, isNot(contains('urn:darkglass-anagram:capture')), reason: 'a captura é conduzida pela pedaleira e pelo Suite');
     expect(uris, contains('urn:darkglass:Suppressor'));
     expect(grupos.map((g) => g.familia).toSet().length, grupos.length, reason: 'uma seção por família');
 

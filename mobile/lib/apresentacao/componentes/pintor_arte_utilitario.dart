@@ -1,5 +1,5 @@
 // Ícone próprio dos utilitários internos (afinador, mixer, medidores, MIDI,
-// gerador, pedal de expressão, looper): o mesmo gabinete da arte própria, na
+// gerador, pedal de expressão, looper, captura): o mesmo gabinete da arte própria, na
 // cor da família utilitário, com o glifo da função em traço no lugar do plugue
 // genérico. Medidas em fração da área do glifo, como em PintorArteFamilia.
 import 'dart:math';
@@ -35,6 +35,7 @@ class PintorArteUtilitario extends CustomPainter {
         TipoUtilitario.senoide => _senoide(a),
         TipoUtilitario.pedalExpressao => _pedal(a),
         TipoUtilitario.looper => _looper(a),
+        TipoUtilitario.captura => _microfone(a),
       };
 
   /// Escala em arco com marcas e a agulha no centro (afinado).
@@ -197,6 +198,28 @@ class PintorArteUtilitario extends CustomPainter {
       ..lineTo(ponta.dx, ponta.dy)
       ..lineTo(recuo.dx - abertura.dx, recuo.dy - abertura.dy)
       ..addOval(Rect.fromCircle(center: a.center, radius: a.width * 0.1));
+  }
+
+  /// Captura de equipamento (firmware 1.20): o microfone que grava o amp,
+  /// com a cápsula, o garfo em volta e o pé.
+  Path _microfone(Rect a) {
+    final capsula = Rect.fromCenter(
+        center: Offset(a.center.dx, a.top + a.height * 0.3), width: a.width * 0.36, height: a.height * 0.6);
+    final garfo = Rect.fromCenter(center: capsula.center, width: a.width * 0.62, height: a.height * 0.62);
+    final caminho = Path()
+      ..addRRect(RRect.fromRectAndRadius(capsula, Radius.circular(a.width * 0.18)))
+      ..addArc(garfo, 0, pi)
+      ..moveTo(a.center.dx, garfo.bottom)
+      ..lineTo(a.center.dx, a.bottom)
+      ..moveTo(a.left + a.width * 0.25, a.bottom)
+      ..lineTo(a.right - a.width * 0.25, a.bottom);
+    for (var i = 1; i <= 2; i++) {
+      final y = capsula.top + capsula.height * i / 3;
+      caminho
+        ..moveTo(capsula.left + a.width * 0.08, y)
+        ..lineTo(capsula.right - a.width * 0.08, y);
+    }
+    return caminho;
   }
 
   @override

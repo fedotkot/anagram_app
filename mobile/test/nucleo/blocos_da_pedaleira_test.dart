@@ -1,7 +1,7 @@
 // Blocos do Marketplace lidos da própria pedaleira (DECISOES P4): a resposta
 // real de get_plugin_info vira a mesma definição que o catálogo de fábrica
 // tem (o catálogo foi gerado dessas respostas), e read_all_plugins dá as uris
-// instaladas. Respostas reais da Anagram do dono, firmware 1.19.2.
+// instaladas. Respostas reais da Anagram do dono, firmware 1.19.2 e 1.20.0.
 import 'dart:convert';
 import 'dart:io';
 
@@ -28,6 +28,22 @@ void main() {
     final esperada = catalogo.definicao(_aperture);
     expect((lida.nome, lida.abreviacao, lida.categoria), (esperada.nome, esperada.abreviacao, esperada.categoria));
     expect(lida.parametros.map(_comoNoCatalogo), esperada.parametros.map(_comoNoCatalogo));
+  });
+
+  test('should_read_the_blocks_firmware_1_20_changed_or_added_exactly_as_the_factory_catalog_describes_them', () {
+    // Wauwa ganhou Intensity e Bypass Position, o Pitch Bender ganhou Dry Level
+    // e o Capture é novo; o catálogo tem de bater com o que a pedaleira descreve
+    final catalogo = lerCatalogo();
+    final respostas = jsonDecode(File('test/fixtures/plugins_da_pedaleira_1_20.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final infos = respostas['get_plugin_info'] as Map<String, dynamic>;
+
+    for (final uri in infos.keys) {
+      final lida = definicaoDoPluginInfo(uri, infos[uri], catalogo.nomeDaCategoria)!;
+      expect(lida.parametros.map(_comoNoCatalogo), catalogo.definicao(uri).parametros.map(_comoNoCatalogo), reason: uri);
+    }
+    expect(catalogo.definicao('urn:darkglass:wah').parametro('Intensity')?.padrao, 5);
+    expect(catalogo.definicao('urn:darkglass:PitchBender').parametro('OutLvl')?.nome, 'Wet Level');
   });
 
   test('should_list_the_uris_the_pedal_says_are_installed', () {
