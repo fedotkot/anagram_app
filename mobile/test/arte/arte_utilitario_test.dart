@@ -39,6 +39,7 @@ void main() {
       'urn:darkglass-anagram:sine-gen': TipoUtilitario.senoide,
       'urn:darkglass-anagram:exp-pedal': TipoUtilitario.pedalExpressao,
       'http://looperlative.com/plugins/lp3-anagram': TipoUtilitario.looper,
+      'urn:darkglass-anagram:capture': TipoUtilitario.captura,
     };
 
     expect({for (final uri in esperado.keys) uri: utilitarioDaUri(uri)}, esperado);
