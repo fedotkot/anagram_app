@@ -1139,9 +1139,19 @@
      "es": "Posición del pedal wah: al mínimo realza los graves, al máximo los agudos. Asígnalo a un pedal de expresión para tocarlo con el pie."
     },
     "BypassAt0": {
-     "pt": "Ligado, o wah se desliga sozinho quando o pedal volta ao zero.",
-     "en": "On, the wah switches itself off when the pedal returns to zero.",
-     "es": "Activado, el wah se apaga solo cuando el pedal vuelve a cero."
+     "pt": "Ligado, o wah se desliga sozinho quando o pedal chega à posição de Bypass Position (no zero, se ela estiver em 0).",
+     "en": "On, the wah switches itself off when the pedal reaches the Bypass Position (heel-down, if that is at 0).",
+     "es": "Activado, el wah se apaga solo cuando el pedal llega a la Bypass Position (en cero, si está en 0)."
+    },
+    "Intensity": {
+     "pt": "O quanto o wah é marcado (o Q do filtro, novo no firmware 1.20): baixo = varredura suave e larga; alto = pico estreito, o \"uá\" mais vocal.",
+     "en": "How pronounced the wah is (the filter Q, new in firmware 1.20): low = smooth, wide sweep; high = narrow peak, the more vocal \"wow\".",
+     "es": "Cuánto se marca el wah (la Q del filtro, nuevo en el firmware 1.20): bajo = barrido suave y amplio; alto = pico estrecho, el \"uá\" más vocal."
+    },
+    "BypassThreshold": {
+     "pt": "Posição do pedal em que o wah se desliga sozinho, quando Bypass at Pos está ligado (novo no firmware 1.20). Em 0 é o comportamento antigo: desliga com o pedal todo para trás.",
+     "en": "Pedal position at which the wah switches itself off when Bypass at Pos is on (new in firmware 1.20). At 0 it is the old behaviour: off with the pedal heel-down.",
+     "es": "Posición del pedal en la que el wah se apaga solo cuando Bypass at Pos está activado (nuevo en el firmware 1.20). En 0 es el comportamiento antiguo: se apaga con el pedal atrás del todo."
     }
    }
   },
@@ -1688,6 +1698,16 @@
      "pt": "Quanto do intervalo de Max Shift está aplicado agora. Ligue a um pedal de expressão para dobrar a nota com o pé.",
      "en": "How much of the Max Shift interval is applied right now. Assign it to an expression pedal to bend with your foot.",
      "es": "Cuánto del intervalo de Max Shift se aplica ahora. Asígnalo a un pedal de expresión para doblar la nota con el pie."
+    },
+    "OutLvl": {
+     "pt": "Volume da nota dobrada (o sinal com o pitch alterado). Até o firmware 1.19 se chamava Output Level.",
+     "en": "Level of the bent note (the pitch-shifted signal). Called Output Level up to firmware 1.19.",
+     "es": "Volumen de la nota doblada (la señal con el pitch alterado). Hasta el firmware 1.19 se llamaba Output Level."
+    },
+    "DryLevel": {
+     "pt": "Volume do baixo original junto com a nota dobrada (novo no firmware 1.20). Em 0 só se ouve a nota dobrada; subindo, a nota tocada sustenta enquanto a outra sobe ou desce.",
+     "en": "Level of the original bass alongside the bent note (new in firmware 1.20). At 0 you hear only the bent note; raise it to hold the played note while the other one bends.",
+     "es": "Volumen del bajo original junto a la nota doblada (nuevo en el firmware 1.20). En 0 solo se oye la nota doblada; subiéndolo, la nota tocada se sostiene mientras la otra sube o baja."
     }
    }
   },
@@ -1710,6 +1730,33 @@
      "pt": "Chave de caráter do Pheral 91. O efeito exato no som não foi conferido; ligue e desligue ouvindo para escolher.",
      "en": "Character switch of the Pheral 91. Its exact effect on the sound was not checked; toggle it by ear to choose.",
      "es": "Interruptor de carácter del Pheral 91. Su efecto exacto en el sonido no se comprobó; actívalo y desactívalo de oído para elegir."
+    }
+   }
+  },
+  {
+   "uris": [
+    "urn:darkglass-anagram:capture"
+   ],
+   "parametros": {
+    "start_capture": {
+     "pt": "Bloco usado pela captura TONE3000 (firmware 1.20), que começa em \"Create Capture\" no menu de ajustes da pedaleira. Este botão começa a gravar o equipamento ligado a ela; o passo a passo é guiado pela pedaleira e pelo Darkglass Suite.",
+     "en": "Block used by the TONE3000 capture (firmware 1.20), which starts from \"Create Capture\" in the pedal settings menu. This button starts recording the gear connected to it; the pedal and the Darkglass Suite guide the steps.",
+     "es": "Bloque que usa la captura TONE3000 (firmware 1.20), que empieza en \"Create Capture\" en el menú de ajustes de la pedalera. Este botón empieza a grabar el equipo conectado; el paso a paso lo guían la pedalera y el Darkglass Suite."
+    },
+    "cancel_capture": {
+     "pt": "Interrompe a captura em andamento.",
+     "en": "Stops the capture in progress.",
+     "es": "Interrumpe la captura en curso."
+    },
+    "lvl_test_signal": {
+     "pt": "Toca o sinal de teste para acertar os níveis de ida e volta antes de capturar. Abaixe o volume antes: é um sinal de teste, não música.",
+     "en": "Plays the test signal to set the send and return levels before capturing. Turn the volume down first: it is a test signal, not music.",
+     "es": "Reproduce la señal de prueba para ajustar los niveles de ida y vuelta antes de capturar. Baja el volumen antes: es una señal de prueba, no música."
+    },
+    "gear_type": {
+     "pt": "Que tipo de equipamento está sendo capturado: amp com gabinete, só amp, só gabinete, pedal, outboard ou experimental.",
+     "en": "What kind of gear is being captured: amp with cab, amp only, cab only, pedal, outboard or experimental.",
+     "es": "Qué tipo de equipo se está capturando: amplificador con gabinete, solo amplificador, solo gabinete, pedal, outboard o experimental."
     }
    }
   }
